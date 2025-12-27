@@ -1,0 +1,61 @@
+{
+  "name": "claude-md-updater",
+  "version": "1.0.0",
+  "description": "Automatically sync CLAUDE.md documentation sections with current codebase",
+  "author": "Claude Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/claude-md-updater"
+  },
+  "skills": [
+    {
+      "name": "claude-md-updater",
+      "path": "."
+    }
+  ],
+  "commands": {
+    "docs-check": {
+      "description": "Check which sections in CLAUDE.md need updating",
+      "script": "bash scripts/update-docs.sh check"
+    },
+    "docs-sync": {
+      "description": "Sync all sections of CLAUDE.md with current codebase",
+      "script": "bash scripts/update-docs.sh sync"
+    },
+    "docs-preview": {
+      "description": "Preview documentation changes without applying them",
+      "script": "bash scripts/update-docs.sh preview"
+    },
+    "docs-diff": {
+      "description": "Generate change report and statistics",
+      "script": "bash scripts/update-docs.sh diff"
+    }
+  },
+  "scripts": {
+    "update-docs": "bash scripts/update-docs.sh",
+    "update-docs-node": "node scripts/update-docs.js"
+  },
+  "executables": [
+    {
+      "name": "update-docs",
+      "path": "scripts/update-docs.sh"
+    },
+    {
+      "name": "update-docs-js",
+      "path": "scripts/update-docs.js"
+    }
+  ],
+  "configuration": {
+    "claudeMdPath": "./CLAUDE.md",
+    "fileExtensions": [".js", ".ts", ".jsx", ".tsx", ".py", ".json"],
+    "ignoreDirs": ["node_modules", ".git", "dist", "build", ".next"]
+  },
+  "keywords": [
+    "documentation",
+    "sync",
+    "automation",
+    "claude-code",
+    "skill"
+  ]
+}
